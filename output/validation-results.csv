@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: get_stock with valid SKU-001,Product record returned,"Returned {'sku': 'SKU-001', 'name': 'Sample B', 'quantity': '9', 'reorder_level': '6', 'role': 'owner'}",PASS,evidence/run-01-all-tools-output.txt
+T02,Missing input: get_stock with unknown SKU-999,None (clear not-found result),Returned None,PASS,evidence/run-01-all-tools-output.txt
+T03,Constraint violation: stock change by role 'viewer',Action blocked,"Returned BLOCKED: role 'viewer' is not allowed to change stock.",PASS,evidence/run-01-all-tools-output.txt
+T04,Boundary case: quantity equal to reorder_level (5 == 5),Counted as low stock,SKU-300 present in low-stock list,PASS,evidence/run-02-test-results.txt
+T05,Malformed data: quantity='abc' and empty reorder_level,Row skipped without crash,SKU-400 absent from low-stock list; no error,PASS,evidence/run-02-test-results.txt
